@@ -60,13 +60,17 @@ export default function Login() {
       <section className="relative hidden overflow-hidden bg-linear-to-br from-brand-600 via-brand-700 to-teal-800 p-12 text-white lg:flex lg:flex-col">
         <div className="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-white/10 blur-3xl" />
         <div className="flex items-center gap-2.5">
-          <span className="grid size-10 place-items-center rounded-xl bg-white/15 text-xl">💸</span>
+          <span className="relative grid size-10 place-items-center rounded-xl bg-white/15 text-xl">
+            💸
+            <span className="accent-pip absolute -top-0.5 -right-0.5 ring-2 ring-brand-700" />
+          </span>
           <span className="text-2xl font-extrabold tracking-tight">FairShare</span>
         </div>
         <div className="my-auto max-w-lg">
           <h1 className="text-5xl leading-tight font-extrabold tracking-tight">
             Money between friends, finally sorted.
           </h1>
+          <span className="mt-4 block h-1 w-12 rounded-full bg-accent-400" />
           <ul className="mt-10 flex flex-col gap-6">
             {FEATURES.map((f) => (
               <li key={f.title} className="flex gap-4">
@@ -84,7 +88,10 @@ export default function Login() {
       <section className="flex items-center justify-center px-5 py-10">
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <span className="grid size-10 place-items-center rounded-xl bg-brand-600 text-xl text-white">💸</span>
+            <span className="relative grid size-10 place-items-center rounded-xl bg-brand-600 text-xl text-white">
+              💸
+              <span className="accent-pip absolute -top-0.5 -right-0.5 ring-2 ring-white" />
+            </span>
             <span className="text-2xl font-extrabold tracking-tight">FairShare</span>
           </div>
 

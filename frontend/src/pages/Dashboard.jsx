@@ -39,7 +39,10 @@ function SectionHead({ title, sub, to, link }) {
   return (
     <div className="mb-4 flex items-start justify-between gap-3">
       <div>
-        <h2 className="text-base font-semibold tracking-tight text-slate-900">{title}</h2>
+        <h2 className="flex items-center gap-2 text-base font-semibold tracking-tight text-slate-900">
+          <span className="h-3 w-1 rounded-full bg-accent-400" />
+          {title}
+        </h2>
         {sub && <p className="mt-0.5 text-sm text-slate-500">{sub}</p>}
       </div>
       {to && (
@@ -89,8 +92,9 @@ export default function Dashboard() {
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-5 md:gap-6">
       <section className="relative overflow-hidden rounded-3xl bg-slate-950 px-5 py-6 text-white md:px-8 md:py-8">
-        <div className="pointer-events-none absolute -top-24 -right-10 size-72 rounded-full bg-emerald-400/20 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-28 left-1/4 size-72 rounded-full bg-teal-400/10 blur-3xl" />
+        <span className="absolute inset-y-0 left-0 w-1 bg-accent-400" />
+        <div className="pointer-events-none absolute -top-24 -right-10 size-72 rounded-full bg-accent-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-28 left-1/4 size-72 rounded-full bg-emerald-400/15 blur-3xl" />
         <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-sm font-medium text-white/55">

@@ -35,4 +35,4 @@ export function dueLabel(days) {
 
 export const todayISO = () => new Date().toISOString().slice(0, 10);
 
-export const CHART_COLORS = ['#10b981', '#6366f1', '#f59e0b', '#ec4899', '#0ea5e9', '#8b5cf6', '#ef4444', '#14b8a6', '#64748b'];
+export const CHART_COLORS = ['#10b981', '#fbbf24', '#6366f1', '#ec4899', '#0ea5e9', '#8b5cf6', '#ef4444', '#14b8a6', '#64748b'];

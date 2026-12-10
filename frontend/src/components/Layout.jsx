@@ -13,8 +13,9 @@ const NAV = [
 function Logo() {
   return (
     <div className="flex items-center gap-2.5">
-      <span className="grid size-9 place-items-center rounded-xl bg-linear-to-br from-brand-500 to-teal-600 text-lg text-white shadow-md shadow-brand-600/30">
+      <span className="relative grid size-9 place-items-center rounded-xl bg-linear-to-br from-brand-500 to-teal-600 text-lg text-white shadow-md shadow-brand-600/30">
         💸
+        <span className="accent-pip absolute -top-0.5 -right-0.5 ring-2 ring-white" />
       </span>
       <span className="text-xl font-extrabold tracking-tight">FairShare</span>
     </div>
@@ -37,13 +38,18 @@ export default function Layout() {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-xl px-3 py-2.5 font-semibold transition ${
+                `relative flex items-center gap-3 rounded-xl px-3 py-2.5 font-semibold transition ${
                   isActive ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                 }`
               }
             >
-              <span className="text-lg">{item.icon}</span>
-              {item.label}
+              {({ isActive }) => (
+                <>
+                  {isActive && <span className="absolute inset-y-2 left-0 w-[3px] rounded-full bg-accent-400" />}
+                  <span className="text-lg">{item.icon}</span>
+                  {item.label}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
@@ -83,11 +89,16 @@ export default function Layout() {
               to={item.to}
               end={item.end}
               className={({ isActive }) =>
-                `flex flex-col items-center gap-0.5 py-2.5 text-xs font-semibold ${isActive ? 'text-brand-600' : 'text-slate-500'}`
+                `relative flex flex-col items-center gap-0.5 py-2.5 text-xs font-semibold ${isActive ? 'text-brand-600' : 'text-slate-500'}`
               }
             >
-              <span className="text-xl">{item.icon}</span>
-              {item.short ?? item.label}
+              {({ isActive }) => (
+                <>
+                  {isActive && <span className="absolute top-1 h-1 w-1 rounded-full bg-accent-400" />}
+                  <span className="text-xl">{item.icon}</span>
+                  {item.short ?? item.label}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
